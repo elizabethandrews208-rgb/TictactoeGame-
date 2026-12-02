@@ -1,0 +1,159 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tic Tac Toe – Play Free in Your Browser</title>
+<meta name="description" content="Play Tic Tac Toe against a friend or the computer. Three difficulty levels, live scoreboard, no sign-up.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gX" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset="1" stop-color="#ff3d81"/></linearGradient>
+    <linearGradient id="gO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ee6c5"/><stop offset="1" stop-color="#3b9bff"/></linearGradient>
+    <linearGradient id="gSun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#ffa62b"/></linearGradient>
+    <linearGradient id="gBoard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2f77"/><stop offset="1" stop-color="#171a4a"/></linearGradient>
+  </defs>
+</svg>
+
+<header class="nav">
+  <a class="brand" href="#top"><span class="logo" aria-hidden="true">✕○</span>Tic&nbsp;Tac&nbsp;Toe</a>
+  <nav aria-label="Main"><a href="#play">Play</a><a href="#rules">How to play</a><a href="#strategy">Strategy</a></nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="orb o1"></div><div class="orb o2"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">🎮 Free · No sign-up · Works on any device</span>
+        <h1>Three in a row. <em>Can you beat it?</em></h1>
+        <p>The classic game, made beautiful. Challenge a friend, or take on the computer at three difficulty levels.</p>
+        <a class="btn" href="#play">Play now</a>
+        <a class="btn ghost" href="#rules">How to play</a>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 480 480" role="img" aria-label="A colourful Tic Tac Toe board where X has won with three in a diagonal row">
+          <circle cx="240" cy="240" r="215" fill="#7c5cff" opacity=".18"/>
+          <rect x="50" y="50" width="380" height="380" rx="46" fill="url(#gBoard)" stroke="#5a5fd6" stroke-width="3"/>
+          <g stroke="#6b72ff" stroke-width="7" stroke-linecap="round" opacity=".7"><path d="M176 84v312M304 84v312M84 176h312M84 304h312"/></g>
+          <g fill="none" stroke="url(#gX)" stroke-width="16" stroke-linecap="round">
+            <path d="M104 104l56 56M160 104l-56 56"/><path d="M216 216l48 48M264 216l-48 48"/><path d="M328 328l48 48M376 328l-48 48"/><path d="M328 104l48 48M376 104l-48 48"/>
+          </g>
+          <g fill="none" stroke="url(#gO)" stroke-width="16"><circle cx="240" cy="132" r="28"/><circle cx="132" cy="240" r="28"/><circle cx="348" cy="240" r="28"/><circle cx="132" cy="348" r="28"/><circle cx="240" cy="348" r="28"/></g>
+          <path d="M92 92L388 388" stroke="#ffe066" stroke-width="12" stroke-linecap="round" opacity=".9"/>
+          <g transform="translate(404 66)"><path d="M0-22l7 15 17 2-12 12 3 17-15-8-15 8 3-17-12-12 17-2z" fill="url(#gSun)"/></g>
+          <g transform="translate(60 440)"><path d="M0-14l5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8 11-1z" fill="url(#gSun)"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section class="sec" id="play">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Let’s play</span><h2>Pick a mode and start</h2></div>
+      <div class="game">
+        <div class="panel">
+          <div class="tabs" role="group" aria-label="Game mode">
+            <button id="mPvp" aria-pressed="false">2 players</button>
+            <button id="mCpu" aria-pressed="true">vs Computer</button>
+          </div>
+          <div class="opts" id="cpuOpts">
+            <label>Level
+              <select id="level"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard" selected>Hard (unbeatable)</option></select></label>
+            <label>You play
+              <select id="side"><option value="X">X (goes first)</option><option value="O">O (goes second)</option></select></label>
+          </div>
+
+          <div class="score" aria-label="Scoreboard">
+            <div class="s x"><span id="nameX">You (X)</span><b id="sX">0</b></div>
+            <div class="s d"><span>Draws</span><b id="sD">0</b></div>
+            <div class="s o"><span id="nameO">Computer (O)</span><b id="sO">0</b></div>
+          </div>
+
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+          <div id="board" class="board" role="grid" aria-label="Tic Tac Toe board"></div>
+
+          <div class="actions">
+            <button class="btn" id="again">New round</button>
+            <button class="btn ghost dark" id="reset">Reset scores</button>
+          </div>
+        </div>
+
+        <aside class="side-art" aria-hidden="true">
+          <svg viewBox="0 0 300 460">
+            <rect width="300" height="460" rx="30" fill="url(#gBoard)"/>
+            <circle cx="240" cy="70" r="80" fill="#ff3d81" opacity=".22"/><circle cx="50" cy="410" r="90" fill="#2ee6c5" opacity=".2"/>
+            <g transform="translate(150 150)"><circle r="78" fill="url(#gSun)"/><path d="M-30 -34h60v26a30 30 0 0 1-60 0z" fill="#fff" opacity=".95"/><path d="M-30 -26h-14a14 14 0 0 0 0 28h16M30 -26h14a14 14 0 0 1 0 28h-16" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".95"/><rect x="-6" y="22" width="12" height="26" fill="#fff" opacity=".95"/><rect x="-26" y="46" width="52" height="10" rx="5" fill="#fff" opacity=".95"/></g>
+            <g fill="none" stroke="url(#gX)" stroke-width="12" stroke-linecap="round"><path d="M48 300l36 36M84 300l-36 36"/></g>
+            <g fill="none" stroke="url(#gO)" stroke-width="12"><circle cx="150" cy="320" r="22"/></g>
+            <g fill="none" stroke="url(#gX)" stroke-width="12" stroke-linecap="round"><path d="M216 300l36 36M252 300l-36 36"/></g>
+            <text x="150" y="410" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="22" fill="#ffe066">Beat the machine!</text>
+          </svg>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section class="sec alt" id="rules">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">How to play</span><h2>Easy to learn in 10 seconds</h2></div>
+      <div class="cards">
+        <article class="card">
+          <div class="pic"><svg viewBox="0 0 300 180" role="img" aria-label="Empty board with a hand tapping a square"><rect width="300" height="180" fill="#eef2ff"/><g stroke="#8b93ff" stroke-width="6" stroke-linecap="round"><path d="M120 30v120M180 30v120M80 70h140M80 110h140"/></g><path d="M130 74l20 20M150 74l-20 20" stroke="url(#gX)" stroke-width="9" stroke-linecap="round"/><circle cx="200" cy="130" r="15" fill="none" stroke="url(#gO)" stroke-width="9"/></svg></div>
+          <h3>1. Take turns</h3><p>X goes first. Tap an empty square to place your mark.</p>
+        </article>
+        <article class="card">
+          <div class="pic"><svg viewBox="0 0 300 180" role="img" aria-label="Three X marks in a row with a line through them"><rect width="300" height="180" fill="#fff1f5"/><g fill="none" stroke="url(#gX)" stroke-width="10" stroke-linecap="round"><path d="M50 62l32 32M82 62l-32 32M134 62l32 32M166 62l-32 32M218 62l32 32M250 62l-32 32"/></g><path d="M40 78H262" stroke="#ffa62b" stroke-width="8" stroke-linecap="round"/><g fill="none" stroke="url(#gO)" stroke-width="9"><circle cx="66" cy="140" r="14"/><circle cx="150" cy="140" r="14"/></g></svg></div>
+          <h3>2. Get three in a row</h3><p>Line up three of your marks across, down or diagonally to win.</p>
+        </article>
+        <article class="card">
+          <div class="pic"><svg viewBox="0 0 300 180" role="img" aria-label="Handshake between X and O after a draw"><rect width="300" height="180" fill="#ecfdf9"/><path d="M90 60l36 36M126 60l-36 36" stroke="url(#gX)" stroke-width="12" stroke-linecap="round"/><circle cx="198" cy="78" r="24" fill="none" stroke="url(#gO)" stroke-width="12"/><path d="M110 138h80" stroke="#2ee6c5" stroke-width="8" stroke-linecap="round"/><g fill="url(#gSun)"><circle cx="40" cy="40" r="7"/><circle cx="262" cy="130" r="9"/><circle cx="256" cy="34" r="5"/></g></svg></div>
+          <h3>3. Fill the board? It’s a draw</h3><p>If all nine squares are full and nobody lines up three, call it even.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRATEGY -->
+  <section class="sec" id="strategy">
+    <div class="wrap split">
+      <div class="strat-art">
+        <svg viewBox="0 0 480 400" role="img" aria-label="A board showing the centre and corner squares highlighted as the best opening moves">
+          <rect x="10" y="10" width="460" height="380" rx="34" fill="url(#gBoard)"/>
+          <circle cx="410" cy="70" r="80" fill="#ff3d81" opacity=".25"/>
+          <g transform="translate(110 40)">
+            <g stroke="#6b72ff" stroke-width="6" stroke-linecap="round" opacity=".7"><path d="M80 10v300M160 10v300M10 80h300M10 160h300"/></g>
+            <g fill="#ffe066" opacity=".9"><circle cx="45" cy="45" r="16"/><circle cx="195" cy="45" r="16" transform="translate(75 0)"/><circle cx="45" cy="270" r="16" transform="translate(0 0)"/><circle cx="270" cy="270" r="16"/><circle cx="160" cy="160" r="22" transform="translate(-0 0)" /></g>
+          </g>
+          <text x="240" y="372" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="20" fill="#ffe066">Centre and corners are strongest</text>
+        </svg>
+      </div>
+      <div>
+        <span class="eyebrow">Strategy</span>
+        <h2>Play like a pro</h2>
+        <ul class="tips">
+          <li><span>1</span><div><h3>Start in the centre or a corner</h3><p>These squares sit on the most winning lines.</p></div></li>
+          <li><span>2</span><div><h3>Always block two-in-a-row</h3><p>If your opponent is one move from winning, stop them first.</p></div></li>
+          <li><span>3</span><div><h3>Build a fork</h3><p>Create two threats at once so they can only block one.</p></div></li>
+          <li><span>4</span><div><h3>Expect a draw against perfect play</h3><p>The Hard level never loses. Can you force it into a draw?</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true">✕○</span>Tic&nbsp;Tac&nbsp;Toe</a>
+    <small>Made with HTML, CSS and JavaScript. Scores are kept on your device only.</small>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
